@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment — Flowbox.ai</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- Stars Background -->
+    <div class="stars"></div>
+    <div class="stars2"></div>
+    <div class="stars3"></div>
+    
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo"><a href="/">Flowbox.ai</a></div>
+            <ul class="nav-menu">
+                <li><a href="/#home">Home</a></li>
+                <li><a href="/#services">Services</a></li>
+                <li><a href="/appointment" class="active">Get Started</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Appointment Form Section -->
+    <section class="appointment-section">
+        <div class="container">
+            <div class="form-wrapper">
+                <h2 class="form-title">
+                    <span class="gradient-text">Book Your Appointment</span>
+                </h2>
+                <p class="form-subtitle">
+                    Fill out the form below and we'll get back to you soon
+                </p>
+                
+                <form id="appointmentForm" class="appointment-form">
+                    <div class="form-group">
+                        <label for="name">Name & Surname *</label>
+                        <input type="text" id="name" name="name" required placeholder="John Doe">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="+90 555 123 4567">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required placeholder="john@example.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="service_type">Service Type *</label>
+                        <select id="service_type" name="service_type" required>
+                            <option value="">Select Service Type</option>
+                            <option value="Bireysel">Bireysel (Individual)</option>
+                            <option value="Kurumsal">Kurumsal (Corporate)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="appointment_date">Appointment Date *</label>
+                            <input type="date" id="appointment_date" name="appointment_date" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="appointment_time">Appointment Time *</label>
+                            <select id="appointment_time" name="appointment_time" required>
+                                <option value="">Select Time</option>
+                                <option value="09:00">09:00</option>
+                                <option value="10:00">10:00</option>
+                                <option value="11:00">11:00</option>
+                                <option value="12:00">12:00</option>
+                                <option value="13:00">13:00</option>
+                                <option value="14:00">14:00</option>
+                                <option value="15:00">15:00</option>
+                                <option value="16:00">16:00</option>
+                                <option value="17:00">17:00</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="notes">Notes / Description</label>
+                        <textarea id="notes" name="notes" rows="5" placeholder="Tell us about your project or specific requirements..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-button pulse">
+                        <span>Submit Appointment</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </button>
+                </form>
+                
+                <div id="successMessage" class="success-message hidden">
+                    <div class="success-icon">✓</div>
+                    <h3>Appointment Request Submitted!</h3>
+                    <p>Randevu talebinizi aldık, en kısa sürede dönüş yapacağız.</p>
+                    <a href="/" class="back-link">Return to Home</a>
+                </div>
+                
+                <div id="errorMessage" class="error-message hidden">
+                    <div class="error-icon">✗</div>
+                    <p id="errorText">An error occurred. Please try again.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Flowbox.ai. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <script src="/static/script.js"></script>
+</body>
+</html>
+

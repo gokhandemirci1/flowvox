@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel — Flowbox.ai</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- Stars Background -->
+    <div class="stars"></div>
+    <div class="stars2"></div>
+    <div class="stars3"></div>
+    
+    <!-- Navigation -->
+    <nav class="navbar admin-navbar">
+        <div class="nav-container">
+            <div class="logo">Flowbox.ai <span class="admin-badge">Admin</span></div>
+            <ul class="nav-menu">
+                <li><a href="/admin-login" id="logoutBtn">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Admin Panel Section -->
+    <section class="admin-panel-section">
+        <div class="container">
+            <div class="admin-header">
+                <h1 class="admin-title">
+                    <span class="gradient-text">Appointment Management</span>
+                </h1>
+                <div class="admin-stats">
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalAppointments">0</div>
+                        <div class="stat-label">Total Appointments</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Filters -->
+            <div class="filters-section">
+                <div class="filter-group">
+                    <label for="filterServiceType">Filter by Service Type:</label>
+                    <select id="filterServiceType" class="filter-select">
+                        <option value="">All Types</option>
+                        <option value="Bireysel">Bireysel</option>
+                        <option value="Kurumsal">Kurumsal</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="filterDate">Filter by Date:</label>
+                    <input type="date" id="filterDate" class="filter-input">
+                </div>
+                
+                <button id="clearFilters" class="filter-button">Clear Filters</button>
+            </div>
+            
+            <!-- Loading State -->
+            <div id="loadingState" class="loading-state">
+                <div class="spinner"></div>
+                <p>Loading appointments...</p>
+            </div>
+            
+            <!-- Appointments Table -->
+            <div id="appointmentsContainer" class="appointments-container hidden">
+                <div class="table-wrapper">
+                    <table class="appointments-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Phone</th>
+                                <th>Email</th>
+                                <th>Service Type</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Notes</th>
+                                <th>Created At</th>
+                            </tr>
+                        </thead>
+                        <tbody id="appointmentsTableBody">
+                            <!-- Dynamic content -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div id="noAppointments" class="no-appointments hidden">
+                    <p>No appointments found.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <script src="/static/script.js"></script>
+</body>
+</html>
+
