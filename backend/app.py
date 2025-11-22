@@ -8,15 +8,18 @@ from routes import appointments, auth
 from models import Admin
 from routes.auth import init_admin_user
 
-# Create database tables
-Base.metadata.create_all(bind=engine)
+# Create database tables (lazy initialization for Vercel)
+def init_db():
+    Base.metadata.create_all(bind=engine)
+    db = SessionLocal()
+    try:
+        init_admin_user(db)
+    finally:
+        db.close()
 
-# Initialize admin user on startup
-db = SessionLocal()
-try:
-    init_admin_user(db)
-finally:
-    db.close()
+# Initialize database on import (only if not in Vercel serverless)
+if not os.environ.get("VERCEL"):
+    init_db()
 
 # Initialize FastAPI app
 app = FastAPI(

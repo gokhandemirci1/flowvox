@@ -1,7 +1,5 @@
-// API Base URL
-const API_BASE_URL = window.location.origin.includes('localhost') 
-    ? 'http://localhost:8000' 
-    : window.location.origin;
+// API Base URL - Vercel deployment için otomatik olarak current origin kullanır
+const API_BASE_URL = window.location.origin;
 
 // ===== UTILITY FUNCTIONS =====
 function showMessage(elementId, message = '') {

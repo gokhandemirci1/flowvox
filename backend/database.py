@@ -4,7 +4,13 @@ from sqlalchemy.orm import sessionmaker
 import os
 
 # SQLite database path
-DATABASE_URL = "sqlite:///./flowbox.db"
+# For Vercel serverless, use /tmp directory (writable)
+if os.environ.get("VERCEL"):
+    db_path = "/tmp/flowbox.db"
+else:
+    db_path = "./flowbox.db"
+
+DATABASE_URL = f"sqlite:///{db_path}"
 
 # Create engine
 engine = create_engine(
